@@ -1,0 +1,21 @@
+name: PR Title
+
+# Checks that every PR title follows Conventional Commits (feat:, fix:, chore: …). Advisory —
+# it surfaces on the PR but isn't a required check; the branch naming convention is in
+# CONTRIBUTING.md, and the Release Drafter autolabeler reads the same prefixes.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+  statuses: write
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

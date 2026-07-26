@@ -1,0 +1,25 @@
+name: Release Drafter
+
+# Keeps a draft release up to date from merged PRs, categorised by their Conventional-Commit
+# label (see .github/release-drafter.yml). The autolabeler also labels PRs from their branch /
+# title, so a feat/* branch or a "fix:" title lands in the right section automatically.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  update_release_draft:
+    permissions:
+      contents: write # create/update the draft release
+      pull-requests: write # apply autolabels
+    runs-on: ubuntu-latest
+    steps:
+      - uses: release-drafter/release-drafter@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
