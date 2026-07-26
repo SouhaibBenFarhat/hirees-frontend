@@ -5,7 +5,7 @@ their hosted CV page and the AI assistant recruiters chat with. It talks to the
 [portfolio-backend](https://github.com/SouhaibBenFarhat/portfolio-backend) Django API and
 generates its TypeScript types from that backend's OpenAPI contract, so the two can't drift.
 
-Deployed to **[app.hirees.me](https://app.hirees.me)** via GitHub Pages.
+Deployed to **[app.hirees.me](https://app.hirees.me)** as a Render Static Site (auto-deployed on push to `main`).
 
 ## Stack
 
@@ -101,7 +101,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md).
 - **CI** (`.github/workflows/ci.yml`) runs typecheck, lint, format-check, test, and build on
   every PR and push to `main`. It's the required check — `main` is protected and a PR can only
   merge once it's green (auto-merge lands it when checks pass).
-- **Deploy** (`.github/workflows/deploy.yml`) builds and publishes to GitHub Pages on every
-  push to `main`, served at `app.hirees.me` (see `public/CNAME`). A `404.html` fallback lets
-  the client router handle deep links.
+- **Deploy** is handled by **Render** — a Static Site connected to this repo that runs
+  `pnpm build` and publishes `dist/` at `app.hirees.me` on every push to `main`. There's no
+  deploy workflow in the repo; Render deploys through its own GitHub integration.
 - **Release Drafter** keeps a categorised draft release from merged PRs.
