@@ -1,0 +1,32 @@
+name: Deploy to Render
+
+# Deploy is triggered from GitHub, not by Render's own auto-deploy (which is turned OFF): only
+# after the CI workflow *succeeds* on main do we call Render's deploy hook. So a red suite — or
+# a main that broke after merging two individually-green PRs — never reaches production.
+#
+# Needs a repo secret RENDER_DEPLOY_HOOK (Settings → Secrets and variables → Actions): the
+# static site's Deploy Hook URL from the Render dashboard.
+
+on:
+  workflow_run:
+    workflows: ['CI'] # the name: of ci.yml
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-render
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # workflow_run also fires on failure — only deploy when CI actually passed.
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the Render deploy
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl -fsS -X POST "$RENDER_DEPLOY_HOOK"
