@@ -29,8 +29,16 @@ pnpm install
 pnpm dev            # http://localhost:5173
 ```
 
-Copy `.env.example` to `.env.local` to point at a different backend (the deployed backend's
-CORS allowlist is production-only, so use a local backend for live calls in dev).
+Copy `.env.example` to `.env.local` to point at a local backend for development.
+
+## Authentication
+
+The **backend owns sign-in** — this SPA has **no sign-in UI of its own**. On load it checks the
+backend session (`GET /api/me`, credentials included) and redirects anyone signed out to the
+backend's own `/signin` (see `src/app/AuthGate.tsx`); after signing in there, the backend
+redirects back here. In production the SPA talks to the backend at its **apex** host
+(`hirees.me`) so the session cookie is same-site with `app.hirees.me`. Full write-up:
+`docs/auth.md` in the backend repo.
 
 ## Scripts
 

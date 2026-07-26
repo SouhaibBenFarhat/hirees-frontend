@@ -3,29 +3,27 @@ import { useQuery } from '@tanstack/react-query';
 import { API_BASE } from '@/lib/api';
 
 /**
- * The signed-in user. Shaped by hand: allauth's headless endpoints aren't part of the DRF
- * OpenAPI spec, so they aren't in the generated `api-types`.
+ * The backend session, from `GET /api/me`.
+ *
+ * Hand-typed for now — once the backend change ships, `pnpm gen:api` will add `/api/me` to the
+ * generated spec and this can read `paths['/api/me']['get']…` instead.
  */
-export interface SessionUser {
-  id: number;
+export interface Session {
+  authenticated: boolean;
   email: string;
-  display?: string;
+  display: string;
 }
 
-async function fetchSession(): Promise<SessionUser | null> {
-  const res = await fetch(`${API_BASE}/_allauth/browser/v1/auth/session`, {
-    credentials: 'include',
-  });
-  // allauth answers 401 when there's no session — signed out, not an error.
-  if (res.status === 401 || res.status === 404) return null;
-  if (!res.ok) throw new Error('session request failed');
-  const body = (await res.json()) as { data?: { user?: SessionUser } };
-  return body.data?.user ?? null;
+async function fetchSession(): Promise<Session> {
+  const res = await fetch(`${API_BASE}/api/me`, { credentials: 'include' });
+  // Any failure reads as "not signed in", so the gate sends the visitor to the backend /signin.
+  if (!res.ok) return { authenticated: false, email: '', display: '' };
+  return res.json();
 }
 
 export const sessionKey = ['session'] as const;
 
-/** Current session; `data` is `null` when signed out. */
+/** Whether this browser holds a signed-in backend session. Drives the AuthGate. */
 export function useSession() {
-  return useQuery({ queryKey: sessionKey, queryFn: fetchSession });
+  return useQuery({ queryKey: sessionKey, queryFn: fetchSession, staleTime: 60_000 });
 }
