@@ -16,11 +16,11 @@ describe('Button', () => {
   it('renders as its child element when asChild is set', () => {
     render(
       <Button asChild>
-        <a href="/signin">Sign in</a>
+        <a href="/docs">Docs</a>
       </Button>,
     );
-    const link = screen.getByRole('link', { name: 'Sign in' });
+    const link = screen.getByRole('link', { name: 'Docs' });
     expect(link).toBeInTheDocument();
-    expect(link).toHaveAttribute('href', '/signin');
+    expect(link).toHaveAttribute('href', '/docs');
   });
 });

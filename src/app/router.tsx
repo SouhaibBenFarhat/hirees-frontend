@@ -1,10 +1,10 @@
 import { createRootRoute, createRoute, createRouter, Outlet } from '@tanstack/react-router';
 
 import { DashboardPage } from './routes/dashboard';
-import { SignInPage } from './routes/signin';
 
 // Code-based routing (no file-based codegen step). Add a page by writing its component under
-// routes/ and registering a child route here.
+// routes/ and registering a child route here. Auth is handled by AuthGate (see providers.tsx),
+// not by a route — there is no sign-in route; unauthenticated visitors go to the backend.
 const rootRoute = createRootRoute({
   component: () => <Outlet />,
 });
@@ -15,13 +15,7 @@ const indexRoute = createRoute({
   component: DashboardPage,
 });
 
-const signinRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/signin',
-  component: SignInPage,
-});
-
-const routeTree = rootRoute.addChildren([indexRoute, signinRoute]);
+const routeTree = rootRoute.addChildren([indexRoute]);
 
 export const router = createRouter({
   routeTree,
