@@ -44,7 +44,7 @@ jobs:
         run: pnpm gen:api
 
       - name: Open a PR if the types changed
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: chore/sync-api-types
           delete-branch: true
