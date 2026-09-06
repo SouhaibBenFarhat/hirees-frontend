@@ -20,7 +20,7 @@
     "gen:api": "openapi-typescript https://raw.githubusercontent.com/SouhaibBenFarhat/portfolio-backend/main/openapi.yaml -o src/lib/api-types.ts"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.101.4",
+    "@tanstack/react-query": "^5.102.8",
     "@tanstack/react-router": "^1.170.18",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
